@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONIX - Teacher Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #0072ff;
+            --secondary-color: #005bb5;
+            --success-color: #42b500;
+            --background-color: #f0f2f5;
+            --card-background: rgba(255, 255, 255, 0.95);
+            --text-color: #333;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .teacher-main-dashboard {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--background-color);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .navbar {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            margin-right: 0.8rem;
+        }
+
+        .navbar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after, .nav-item.active::after {
+            width: 100%;
+        }
+
+        .main-content-area {
+            flex-grow: 1;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+        }
+
+        .teacher-section {
+            background: var(--card-background);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .teacher-section.active {
+            display: block;
+        }
+
+        .dashboard-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.25rem;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-btn i {
+            margin-right: 0.8rem;
+        }
+
+        .dashboard-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 0.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 114, 255, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            background: var(--success-color);
+            transform: translateY(-2px);
+        }
+
+        .form-container {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close-button:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        .modal-button:hover {
+            background: var(--secondary-color);
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="teacher-main-dashboard">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <i class="fas fa-chalkboard-teacher"></i>
+                KRONIX Teacher
+            </div>
+            <ul class="navbar-nav">
+                <li class="nav-item active" onclick="showTeacherSection('teacherOverview')">
+                    <i class="fas fa-home"></i> Home
+                </li>
+                <li class="nav-item" onclick="showTeacherSection('teacherClasses')">
+                    <i class="fas fa-chalkboard"></i> My Classes
+                </li>
+                <li class="nav-item" onclick="showTeacherSection('teacherAttendance')">
+                    <i class="fas fa-user-check"></i> Take Attendance
+                </li>
+                <li class="nav-item" onclick="showTeacherSection('teacherGradebook')">
+                    <i class="fas fa-clipboard-list"></i> Gradebook
+                </li>
+                <li class="nav-item" onclick="showTeacherSection('teacherLeave')">
+                    <i class="fas fa-calendar-times"></i> Leave Management
+                </li>
+                <li class="nav-item" onclick="showTeacherSection('teacherProfile')">
+                    <i class="fas fa-user-tie"></i> My Profile
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </li>
+            </ul>
+        </nav>
+
+        <div class="main-content-area">
+            <!-- Teacher Overview Section -->
+            <div id="teacherOverview" class="teacher-section active">
+                <h2><i class="fas fa-home"></i> Welcome to Teacher Dashboard</h2>
+                <p>Manage your classes, take attendance, and track student progress efficiently.</p>
+                <button class="dashboard-btn" onclick="showTeacherSection('teacherClasses')">
+                    <i class="fas fa-chalkboard"></i> View My Classes
+                </button>
+                <button class="dashboard-btn" onclick="showTeacherSection('teacherAttendance')">
+                    <i class="fas fa-user-check"></i> Take Attendance
+                </button>
+                <button class="dashboard-btn" onclick="showTeacherSection('teacherGradebook')">
+                    <i class="fas fa-clipboard-list"></i> Manage Grades
+                </button>
+                <button class="dashboard-btn" onclick="showTeacherSection('teacherLeave')">
+                    <i class="fas fa-calendar-times"></i> Leave Management
+                </button>
+            </div>
+
+            <!-- Teacher Classes Section -->
+            <div id="teacherClasses" class="teacher-section">
+                <h2><i class="fas fa-chalkboard"></i> My Classes</h2>
+                <p>View your assigned classes and subjects across different departments.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CSE301</td><td>Data Structures & Algorithms</td><td>CSE</td><td>Third Year</td></tr>
+                        <tr><td>CSE302</td><td>Database Management Systems</td><td>CSE</td><td>Third Year</td></tr>
+                        <tr><td>AIML401</td><td>Machine Learning Principles</td><td>AIML</td><td>Fourth Year</td></tr>
+                    </tbody>
+                </table>
+                <button class="dashboard-btn" onclick="customAlert('View detailed class rosters and schedules here.')">
+                    <i class="fas fa-users-cog"></i> Manage Class Roster
+                </button>
+            </div>
+
+            <!-- Teacher Attendance Section -->
+            <div id="teacherAttendance" class="teacher-section">
+                <h2><i class="fas fa-user-check"></i> Take Attendance</h2>
+                <p>Select the branch and class for which you want to take attendance.</p>
+                <form id="attendanceForm" class="form-container">
+                    <div class="input-group">
+                        <label for="attendance-branch">Select Branch</label>
+                        <select id="attendance-branch" required>
+                            <option value="">-- Select Branch --</option>
+                            <option value="CSE">Computer Science Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="AIML">Artificial Intelligence & Machine Learning</option>
+                            <option value="CSBS">Computer Science & Business Systems</option>
+                            <option value="IOTS">Internet of Things (IoT) & Smart Cities</option>
+                            <option value="EEE">Electrical & Electronics Engineering</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="attendance-class">Select Class/Year</label>
+                        <select id="attendance-class" required>
+                            <option value="">-- Select Class/Year --</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                            <option value="Fourth Year">Fourth Year</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-submit" onclick="takeAttendance()">
+                        <i class="fas fa-clipboard-check"></i> Proceed to Attendance
+                    </button>
+                </form>
+                <div id="attendanceOutput"></div>
+            </div>
+
+            <!-- Teacher Gradebook Section -->
+            <div id="teacherGradebook" class="teacher-section">
+                <h2><i class="fas fa-clipboard-list"></i> Gradebook Management</h2>
+                <p>Enter and manage grades for your assigned subjects and students.</p>
+                <p>Key features:</p>
+                <ul>
+                    <li>Record continuous assessment marks.</li>
+                    <li>Final exam grade entry.</li>
+                    <li>View class-wise grade distribution.</li>
+                </ul>
+                <button class="dashboard-btn" onclick="customAlert('Grade entry interface coming soon!')">
+                    <i class="fas fa-edit"></i> Enter Grades
+                </button>
+                <button class="dashboard-btn" onclick="customAlert('Generate grade reports for your classes.')">
+                    <i class="fas fa-chart-bar"></i> Generate Reports
+                </button>
+            </div>
+
+            <!-- Teacher Leave Section -->
+            <div id="teacherLeave" class="teacher-section">
+                <h2><i class="fas fa-calendar-times"></i> Leave Management</h2>
+                <p>Submit leave applications and view your leave history.</p>
+                <p>You can:</p>
+                <ul>
+                    <li>Apply for new leave.</li>
+                    <li>Check the status of your applications.</li>
+                    <li>View remaining leave balance.</li>
+                </ul>
+                <button class="dashboard-btn" onclick="customAlert('Leave application form coming soon!')">
+                    <i class="fas fa-paper-plane"></i> Apply for Leave
+                </button>
+                <button class="dashboard-btn" onclick="customAlert('View your leave history.')">
+                    <i class="fas fa-history"></i> Leave History
+                </button>
+            </div>
+
+            <!-- Teacher Profile Section -->
+            <div id="teacherProfile" class="teacher-section">
+                <h2><i class="fas fa-user-tie"></i> My Profile</h2>
+                <p>This section displays your personal and professional profile information.</p>
+                <p><strong>Name:</strong> Jane Smith</p>
+                <p><strong>Teacher ID:</strong> TCH9876</p>
+                <p><strong>Department:</strong> Computer Science Engineering</p>
+                <p><strong>Email:</strong> jane.smith@college.edu</p>
+                <p><strong>Contact:</strong> +987 654 3210</p>
+                <button class="dashboard-btn" onclick="customAlert('Edit profile functionality coming soon!')">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlertModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeCustomAlert()">&times;</span>
+            <p id="customAlertMessage"></p>
+            <button onclick="closeCustomAlert()" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function showTeacherSection(sectionId) {
+            document.querySelectorAll('.teacher-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.teacher-main-dashboard .navbar-nav .nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (sectionId === 'teacherClasses') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-chalkboard').closest('.nav-item').classList.add('active');
+            } else if (sectionId === 'teacherAttendance') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-user-check').closest('.nav-item').classList.add('active');
+                document.getElementById("attendanceForm").classList.remove("active");
+                document.getElementById("attendanceOutput").innerHTML = "";
+            } else if (sectionId === 'teacherGradebook') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-clipboard-list').closest('.nav-item').classList.add('active');
+            } else if (sectionId === 'teacherLeave') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-calendar-times').closest('.nav-item').classList.add('active');
+            } else if (sectionId === 'teacherProfile') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-user-tie').closest('.nav-item').classList.add('active');
+            } else if (sectionId === 'teacherOverview') {
+                document.querySelector('.teacher-main-dashboard .nav-item i.fa-home').closest('.nav-item').classList.add('active');
+            }
+        }
+
+        function takeAttendance() {
+            const branch = document.getElementById('attendance-branch').value;
+            const classYear = document.getElementById('attendance-class').value;
+
+            if (!branch || !classYear) {
+                customAlert('Please select both a branch and a class/year to take attendance.');
+                return;
+            }
+
+            let attendanceOutput = `<p>Proceeding to take attendance for <strong>${branch} - ${classYear}</strong>.</p>`;
+            attendanceOutput += `<p><em>(Attendance interface not yet implemented, this is a placeholder.)</em></p>`;
+            document.getElementById('attendanceOutput').innerHTML = attendanceOutput;
+            document.getElementById('attendanceForm').classList.remove('active');
+        }
+
+        function logout() {
+            customAlert("Logged out successfully!");
+            window.location.href = "login-page.html";
+        }
+
+        function customAlert(message) {
+            const modal = document.getElementById('customAlertModal');
+            document.getElementById('customAlertMessage').innerText = message;
+            modal.style.display = 'flex';
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('customAlertModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
